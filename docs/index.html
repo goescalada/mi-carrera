@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Mi carrera en Sistemas</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#081226;--ink:#eaf1ff;--soft:#a5b7d6;--mist:#14264a;--line:#2b4573;--card:#0f1d38;--band:#12305f;--bandink:#eaf1ff;
+--apr:#00a862;--pro:#00694a;--reg:#ffc65c;--cur:#3d8bff;--acc:#4d94ff;--b1:#6fbcff;--b2:#3b72bb;--b0:#0a1833;--bad:#ff9c94}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3,.big{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;line-height:1.1;margin:0}
+h2{font-size:28px;margin-bottom:6px}h3{font-size:19px}p{margin:0}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+header .in{display:flex;align-items:center;gap:8px;min-height:60px}header h1{font-size:19px;flex:1}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;cursor:pointer;transition:transform .12s,background .15s}
+button:hover{filter:brightness(1.18)}button:active{transform:scale(.97)}
+button.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+input,select{min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;width:100%}
+label{display:block;font-size:14px;color:var(--soft)}label>*{margin-top:4px;color:var(--ink);font-size:16px}
+nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 6px max(6px,env(safe-area-inset-bottom))}
+nav button{border:0;flex:1;max-width:150px;padding:8px 2px;font-size:14px;background:none}
+nav button[aria-current=page]{background:var(--acc);color:#04122b;font-weight:600}
+.band{background:var(--band);color:var(--bandink)}.band .in{padding-block:clamp(24px,4vw,52px);display:grid;gap:28px}
+.hero{display:grid;gap:24px}.big{font-size:clamp(76px,15vw,150px);line-height:.85;letter-spacing:-.04em}
+.bar{height:16px;border-radius:8px;background:var(--b0);display:flex;overflow:hidden;margin:18px 0 8px}.bar i{transition:width .5s}
+.ti b:last-child{flex:none}.ti{display:flex;justify-content:space-between;gap:12px;margin-top:22px}.thin{height:10px;margin:6px 0 8px}
+.tower{background:var(--card);color:var(--ink);border-radius:16px;padding:16px;display:grid;gap:8px}
+.yr{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:8px;font-size:14px}.yr div{display:flex;gap:5px}
+.tile{flex:1;min-height:44px;padding:0;border-radius:7px;font-size:13px;font-weight:600;display:grid;place-items:center}
+.apr{background:var(--apr);color:#04122b;border-color:var(--apr)}.pro{background:var(--pro);color:#fff;border-color:var(--pro)}
+.reg{background:var(--reg);color:#1f1600;border-color:var(--reg)}.cur{background:var(--cur);color:#04122b;border-color:var(--cur)}
+.dis{background:var(--card);border:2px solid var(--ink)}.blo{background:var(--mist);color:var(--soft);border-color:var(--line)}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}.key i{display:inline-block;width:13px;height:13px;border-radius:4px;margin-right:5px;vertical-align:-2px;border:1px solid var(--line)}.key .dis{border:2px solid var(--ink)}
+main>section{padding-block:32px;display:grid;gap:18px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));border-block:1px solid var(--line)}.nums div{padding:16px 12px 16px 0;font-size:14px;color:var(--soft)}.nums b{display:block;font:500 34px/1.1 "Space Grotesk",sans-serif;color:var(--ink)}
+.cols{display:grid;gap:32px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.list{display:grid;gap:8px}.it{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px}.it span:nth-child(2){flex:1}.it small{display:block;font-size:14px;color:var(--soft)}
+.tag{font-size:13px;font-weight:600;border-radius:6px;padding:3px 8px;border:1px solid transparent;white-space:nowrap}.num{width:62px;height:34px;border-radius:8px;display:grid;place-items:center;font-size:14px;font-weight:600;flex:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:8px}
+a{color:inherit}summary{min-height:44px;padding:10px 0;cursor:pointer;font-weight:600}h2[id]{scroll-margin-top:16px}.soft{color:var(--soft);font-size:15px}.note{background:var(--mist);border-radius:12px;padding:14px 16px;font-size:15px}
+.mode{background:#1d3a6e;color:var(--ink);border-block:1px solid var(--line)}.mode .in{padding-block:10px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.mode p{flex:1 1 240px}.mode button{background:var(--ink);color:var(--bg);border:0}
+.scroll{overflow-x:auto}svg{display:block}svg g{cursor:pointer}svg text{font:500 13px Inter,sans-serif}
+.on{background:var(--ink)!important;color:var(--bg)!important}
+dialog{border:0;padding:0;width:min(560px,100vw);max-width:100vw;max-height:92dvh;margin:auto auto 0;border-radius:20px 20px 0 0;background:var(--bg);color:var(--ink)}dialog::backdrop{background:rgb(0 0 0/.55)}
+dialog>div{padding:22px 18px 28px;display:grid;gap:18px}.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.st button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px;font-weight:600}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;align-items:end}
+.week{display:grid;grid-template-columns:repeat(6,minmax(130px,1fr));gap:8px}.week>div{display:grid;gap:6px;align-content:start}.week button{text-align:left;font-size:14px;line-height:1.3}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:9;background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;width:max-content;max-width:94vw}#toast[hidden]{display:none}#toast button{background:none;border-color:currentColor}
+.list{align-content:start}.tag.dis{border:1px solid var(--ink)}input[type=range]{accent-color:var(--acc)}#sync{font-size:13px;text-align:right}
+@media(max-width:600px){header h1{font-size:17px}.yr{align-items:start}.yr b{padding-top:11px}.yr div{display:grid;grid-template-columns:repeat(4,1fr)}}
+@media(min-width:700px){dialog{margin:auto;border-radius:20px}}
+@media(min-width:900px){.hero{grid-template-columns:5fr 7fr;align-items:center}.cols{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#081226">
+<style>#login{position:fixed;inset:0;z-index:20;background:var(--band);display:grid;place-content:center;justify-items:center;gap:18px;padding:24px;text-align:center}#login[hidden],#login-go[hidden]{display:none}#login img{border-radius:22px}#login p{max-width:34ch}</style>
+<script src="config.js"></script><script src="fb.js"></script></head><body>
+<div id="login"><img src="icon-192.png" width="96" height="96" alt=""><h2>Mi carrera en Sistemas</h2><p>Ingresá para ver tus materias en cualquier dispositivo.</p><button id="login-go" class="main" hidden>Ingresar con Google</button><p id="login-msg" role="status">Cargando…</p></div>
+<header><div class="in"><h1>Mi carrera en Sistemas</h1><span id="sync" class="soft" role="status">Conectando…</span><button id="cfg">Ajustes</button></div></header>
+<div id="mode"></div><main id="app"></main>
+<nav id="nav" aria-label="Secciones"></nav>
+<dialog id="dlg" aria-label="Detalle de materia"><div id="det"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+{
+// ---- Plan de estudios: [n, nombre, corto, año, horas semanales, regulares p/cursar, aprobadas p/cursar] ----
+// Fuente: FRBA, Correlativas plan 2023, y Ordenanza 1877 (horas semanales, dictado anual). 1 h semanal = 24 h reloj.
+// El año es el que publica FRBA (frba.utn.edu.ar/sistemas/plan-de-estudios-2023), que difiere de la ordenanza en algunas materias
+// Siglas, en el orden del plan (1 a 36)
+const CODES='AM1 AGA F1 IT1 LyED AyED AdC SyPN AM2 F2 IngSoc IT2 SySL PdP SSOO ASI PyE ECO BD DdS CD AN DSI Leg IyCS RD IO Sim TpA AdmSI IA CdD SG GC SSI PF'.split(' ');
+const PLAN=[
+[1,'Análisis Matemático I','Análisis I',1,5,[],[]],[2,'Álgebra y Geometría Analítica','Álgebra',1,5,[],[]],[3,'Física I','Física I',1,5,[],[]],[4,'Inglés I','Inglés I',2,2,[],[]],
+[5,'Lógica y Estructuras Discretas','Lógica',1,3,[],[]],[6,'Algoritmos y Estructuras de Datos','Algoritmos',1,5,[],[]],[7,'Arquitectura de Computadoras','Arquitectura',1,4,[],[]],[8,'Sistemas y Procesos de Negocio','Procesos',1,3,[],[]],
+[9,'Análisis Matemático II','Análisis II',2,5,[1,2],[]],[10,'Física II','Física II',2,5,[1,3],[]],[11,'Ingeniería y Sociedad','Sociedad',1,2,[],[]],[12,'Inglés II','Inglés II',3,2,[4],[]],
+[13,'Sintaxis y Semántica de los Lenguajes','Sintaxis',2,4,[5,6],[]],[14,'Paradigmas de Programación','Paradigmas',2,4,[5,6],[]],[15,'Sistemas Operativos','Operativos',2,4,[7],[]],[16,'Análisis de Sistemas de Información','Análisis de Sist.',2,6,[6,8],[]],
+[17,'Probabilidad y Estadística','Probabilidad',2,3,[1,2],[]],[18,'Economía','Economía',3,3,[],[1,2]],[19,'Bases de Datos','Bases de Datos',3,4,[13,16],[5,6]],[20,'Desarrollo de Software','Desarrollo',3,4,[14,16],[5,6]],
+[21,'Comunicación de Datos','Comunicación',3,4,[],[3,7]],[22,'Análisis Numérico','Numérico',4,3,[9],[1,2]],[23,'Diseño de Sistemas de Información','Diseño',3,6,[14,16],[4,6,8]],
+[24,'Legislación','Legislación',4,2,[11],[]],[25,'Ingeniería y Calidad de Software','Calidad',4,3,[19,20,23],[13,14]],[26,'Redes de Datos','Redes',3,4,[15,21],[]],[27,'Investigación Operativa','Inv. Operativa',4,4,[17,22],[]],
+[28,'Simulación','Simulación',4,3,[17],[9]],[29,'Tecnologías para la Automatización','Automatización',4,3,[10,22],[9]],[30,'Administración de Sistemas de Información','Administrac.',4,6,[18,23],[16]],
+[31,'Inteligencia Artificial','Int. Artificial',5,3,[28],[17,22]],[32,'Ciencia de Datos','Ciencia de Datos',4,3,[28],[17,19]],[33,'Sistemas de Gestión','Gestión',5,4,[18,27],[23]],[34,'Gestión Gerencial','Gerencial',5,3,[24,30],[18]],
+[35,'Seguridad en los Sistemas de Información','Seguridad',5,3,[26,30],[20,21]],[36,'Proyecto Final','Proyecto Final',5,6,[25,26,30],[12,20,23]]
+].map(([n,name,s,y,h,c,a])=>({id:'m'+n,n,k0:CODES[n-1],name,s,y,h,c:c.map(i=>'m'+i),a:a.map(i=>'m'+i)}));
+// Electivas de FRBA: 72 h reloj cada una (3 h semanales anuales). Cada grupo comparte correlativas. No cambiar el orden: el id sale de la posición.
+const EA=`AECH Administración Estratégica del Capital Humano;
+CIB Ciberseguridad;
+CGV Comunicación Gráfica y Visual;
+CEI Creatividad e Innovación;
+CRI Criptografía;
+EUA Experiencia de Usuario y Accesibilidad;
+GPSI Gerenciamiento de Proyectos de Sistemas de Información;
+GTH Gestión del Talento Humano;
+IDR Ingeniería de Requisitos;
+MICT Metodología de Investigación Científico-Tecnológica;
+MCET Metodología de la Conducción de Equipos de Trabajo;
+PAL Patrones Algorítmicos;
+PLN Procesamiento del Lenguaje Natural;
+QAM Química Ambiental;
+TAP Técnicas Avanzadas de Programación;
+TGC Técnicas de Gráficos por Computadora;
+TACS Tecnologías Avanzadas en la Construcción de Software;
+TET Tendencias y Escenarios Tecnológicos;
+TDI Transformación Digital`,EB=`ASC Arquitecturas de Software Concurrente;
+BDN Bases de Datos noSQL;
+BIO Bioinformática;
+CBI Ciberseguridad Industrial;
+CDGE Ciudades Digitales y Gobierno Electrónico;
+DADM Desarrollo de Aplicaciones para Dispositivos Móviles;
+DMA Desarrollo de Modelos Analíticos;
+DES Dirección Estratégica;
+EDC Economía del Conocimiento;
+GCTI Gestión Comercial de Soluciones de Tecnologías de la Información;
+GED Gestión de Empresas Digitales;
+GTO Gestión de la Transformación Organizacional;
+IAA Inteligencia Artificial Avanzada;
+IDN Inteligencia de Negocios;
+MCTI Marcos de Referencia de Calidad en TI;
+MOR Modelos Organizacionales;
+NAP Neurociencia Aplicada;
+PIN Pericias Informáticas;
+PDV Plataformas de Virtualización;
+PIS Procesamiento de Imágenes y Señales;
+SAW Seguridad en Aplicaciones Web;
+SAST Sistemas Avanzados de Servicios Tecnológicos y Telecomunicaciones;
+SCP Sistemas de Costos y Presupuestos;
+TASD Tecnologías Aplicadas a Soluciones de Datos;
+TAR Tecnologías Avanzadas en Redes`;
+// Área de cada electiva según su programa oficial; las que no figuran son de Gestión Ingenieril
+const AREAS={ds:['Desarrollo de Software','ASC BDN DADM PAL TAP TGC TACS'],cc:['Computación y Comunicación de Datos','PDV PIS SAST TAR'],si:['Sistemas Inteligentes','BIO DMA IAA PLN'],gi:['Gestión Ingenieril','']};
+const areaOf=k=>Object.keys(AREAS).find(a=>AREAS[a][1].split(' ').includes(k))||'gi';
+const NEL=7,ELECT=[...EA.split(';').map(t=>[t,34,[13,14,16],[]]),...EB.split(';').map(t=>[t,5,[25,26,28,30],[15,19,23]])].map(([t,lv,c,a],i)=>{const[k0,...w]=t.trim().split(' '),name=w.join(' ');return{id:'o'+(i+1),n:0,k0,name,s:name,lv,ar:areaOf(k0),y:0,h:3,c:c.map(i=>'m'+i),a:a.map(i=>'m'+i)}});
+// Se dictan en un cuatrimestre, con el doble de horas por semana que las anuales
+const CUAT=[11,15,17,18,19,20,21,22,24,25,26,27,28,29,31,32,33,34,35];
+// Solo para el título intermedio (Ordenanzas 1910 y 1911): no cuenta para el avance de la ingeniería
+const SEM={id:'sem',n:0,k0:'SI',name:'Seminario Integrador',s:'Seminario Integrador',y:3,h:0,c:['m16'],a:['m6','m8','m13','m14']};
+const PPS={id:'pps',n:0,k0:'PPS',name:'Práctica Profesional Supervisada',s:'PPS',y:5,h:0,c:['m25','m26','m30'],a:['m12','m20','m23']};
+const $=i=>document.getElementById(i),esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const NAMES={pen:'Pendiente',cur:'Cursando',reg:'Regular',apr:'Aprobada',pro:'Promocionada',dis:'Disponible',blo:'Bloqueada'};
+const DAYS=['Lun','Mar','Mié','Jue','Vie','Sáb'],TABS=[['inicio','Inicio'],['plan','Plan'],['cursar','Cursar'],['finales','Finales'],['agenda','Agenda']];
+const DEF={metric:'n',pass:6,tries:4,years:0,pace:6,elec:20,strict:1};
+const pad=n=>String(n).padStart(2,'0'),today=()=>{const d=new Date;return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const fdate=s=>s?s.split('-').reverse().join('/'):'';
+let real={},S=real,mode='real',ready=false,col=null,view='inicio',sel=null,planView='lista',filter='todas',q='',focus=null,undo=null,timer;
+const busy={},again={};
+
+// ---- Reglas ----
+const cfg=()=>({...DEF,...S.cfg}),st=(id,X=S)=>X[id]?.st||'pen',done=(id,X=S)=>/apr|pro/.test(st(id,X)),regd=(id,X=S)=>/reg|apr|pro/.test(st(id,X));
+const elecs=(X=S)=>Object.values(X).filter(e=>e.k==='e').map(e=>({...e,ar:AREAS[e.ar]?e.ar:undefined,s:e.name,c:[],a:[],y:0})),opt=X=>ELECT.concat(elecs(X)),all=()=>PLAN.concat(SEM,PPS,opt()),get=id=>all().find(m=>m.id===id);
+const miss=(m,X=S)=>[...m.c.filter(i=>!regd(i,X)).map(i=>[i,'regularizar']),...m.a.filter(i=>!done(i,X)).map(i=>[i,'aprobar'])];
+// El plan pide lo mismo para cursar y para rendir. Con "strict", las regulares también tienen que estar aprobadas.
+const INS=[['Desarrollador Inicial de Software',[5,6,13,14],0],['Desarrollador Avanzado de Software',[5,6,13,14,20,19],1]].map(([name,l,el])=>({name,l:l.map(i=>'m'+i),el}));
+const okArea=m=>['ds','cc','si'].includes(m.ar);
+// Avance de una insignia; e: la electiva válida más avanzada, si hay
+function badge(b,X=S){const e=b.el?opt(X).filter(m=>okArea(m)&&st(m.id,X)!=='pen').sort((x,y)=>'cur reg apr pro'.indexOf(st(y.id,X))-'cur reg apr pro'.indexOf(st(x.id,X)))[0]:null,ids=b.l.concat(e?e.id:[]);
+  return{e,ids,tot:b.l.length+b.el,ok:ids.filter(i=>done(i,X)).length,rg:ids.filter(i=>st(i,X)==='reg').length}}
+const TI=PLAN.filter(m=>m.n<=23),TIH=2376,TIE=96;
+const canFinal=m=>m.id==='sem'?TI.filter(o=>!done(o.id)).map(o=>o.id):m.id==='m36'?PLAN.filter(o=>o.id!=='m36'&&!done(o.id)).map(o=>o.id):[...m.c.filter(i=>!(cfg().strict?done(i):regd(i))),...m.a.filter(i=>!done(i))];
+const hrs=m=>m.id==='pps'?'200 h en total':m.lv?'72 h, cuatrimestral · '+AREAS[m.ar][0]:m.id==='sem'?'8 h por semana, cuatrimestral, solo para el título intermedio':CUAT.includes(m.n)?m.h*2+' h por semana, cuatrimestral':m.n?m.h+' h por semana, anual':m.h+' h por semana';
+const before=m=>{const f=canFinal(m);return f.length>6?`Antes aprobá las ${f.length} materias que faltan`:'Antes aprobá '+names(f)};
+const vis=(m,X=S)=>st(m.id,X)!=='pen'?st(m.id,X):miss(m,X).length?'blo':'dis';
+const opens=id=>PLAN.filter(m=>m.c.includes(id)||m.a.includes(id));
+const chain=(id,o=new Set)=>{opens(id).forEach(m=>{if(!o.has(m.id)){o.add(m.id);chain(m.id,o)}});return o};
+const back=(id,o=new Set)=>{const m=get(id);[...m.c,...m.a].forEach(i=>{if(!o.has(i)){o.add(i);back(i,o)}});return o};
+const avail=(X=S)=>PLAN.filter(m=>vis(m,X)==='dis').sort((a,b)=>chain(b.id).size-chain(a.id).size);
+function stats(X=S){const c={...DEF,...X.cfg},w=m=>c.metric==='h'?m.h*24:1,sum=f=>PLAN.filter(f).reduce((s,m)=>s+w(m),0);
+  let tot=sum(()=>1),ok=sum(m=>done(m.id,X)),rg=sum(m=>st(m.id,X)==='reg');
+  const ed=opt(X).filter(e=>done(e.id,X)),en=ed.length,eh=ed.reduce((s,e)=>s+e.h,0),er=opt(X).filter(e=>st(e.id,X)==='reg').length;
+  if(c.metric==='h'){tot+=c.elec*24+200;ok+=Math.min(eh,c.elec)*24+(done('pps',X)?200:0)}
+  else{tot+=NEL;ok+=Math.min(en,NEL);rg+=Math.min(er,NEL-Math.min(en,NEL))}
+  const g=[],bad=[];for(const m of PLAN.concat(opt(X))){const r=X[m.id];if(!r)continue;if(done(m.id,X)&&r.g)g.push(+r.g);(r.tr||[]).forEach(t=>{if(+t.g<c.pass)bad.push(+t.g)})}
+  const av=l=>l.length?(l.reduce((a,b)=>a+b)/l.length).toFixed(2).replace('.',','):'–';
+  return{pct:Math.floor(ok/tot*100),ok,rg,tot,eh,en,avg:av(g),avg2:av(g.concat(bad)),n:PLAN.filter(m=>done(m.id,X)).length}}
+// Título intermedio, en horas reloj: materias 1 a 23, Seminario Integrador y 96 h de electivas
+function inter(X=S){const f=ok=>TI.filter(m=>ok(m.id)).reduce((s,m)=>s+m.h*24,0)+(ok('sem')?96:0),hs=ok=>opt(X).filter(e=>ok(e.id)).reduce((s,e)=>s+e.h*24,0),D=i=>done(i,X),R=i=>st(i,X)==='reg';
+  const el=Math.min(TIE,hs(D)),er=Math.min(TIE-el,hs(R)),ok=f(D)+el;
+  return{ok,rg:f(R)+er,pct:Math.floor(ok/TIH*100),el,n:TI.concat(SEM).filter(m=>D(m.id)).length,left:TI.concat(SEM).filter(m=>!D(m.id))}}
+// Proyección: cada año toma las materias habilitadas que más destraban
+function project(){const X={};PLAN.forEach(m=>{X[m.id]={st:/cur|reg/.test(st(m.id))?'apr':st(m.id)}});const out=[];
+  while(PLAN.some(m=>!done(m.id,X))&&out.length<40){const t=avail(X).slice(0,Math.max(1,cfg().pace));if(!t.length)break;t.forEach(m=>X[m.id]={st:'apr'});out.push(t)}return out}
+
+// ---- Guardado ----
+const plain=o=>JSON.parse(JSON.stringify(o));
+async function push(id){if(busy[id]){again[id]=1;return}busy[id]=1;$('sync').textContent='Guardando…';
+  try{do{again[id]=0;const d=col.doc(id);real[id]?await d.set(plain(real[id])):await d.delete()}while(again[id]);busy[id]=0;if(!Object.values(busy).some(Boolean))$('sync').textContent='Guardado en la nube'}
+  catch(e){busy[id]=0;$('sync').textContent='No se guardó';toast('No se pudo guardar el último cambio. Revisá la conexión y volvé a intentarlo.')}}
+function put(id,val,msg){if(mode==='real'&&!ready){toast('Todavía no se conectó con tus datos. Probá en unos segundos.');return false}
+  const old=S[id];if(val)S[id]=val;else delete S[id];if(mode==='real')push(id);
+  if(msg){const M=S;undo=()=>{if(M!==S)return;put(id,old);draw();if(sel&&get(sel))detail();else closeD()};toast(msg,true)}return true}
+const upd=(id,p,msg)=>put(id,{...S[id],...p,id},msg);
+function toast(t,u){clearTimeout(timer);($('dlg').open?$('dlg'):document.body).append($('toast'));$('toast').innerHTML='<span></span>'+(u?'<button data-do="undo">Deshacer</button>':'');$('toast').firstChild.textContent=t;$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,6000)}
+function setMode(m){mode=m;S=m==='real'?real:m==='sim'?plain(real):demo();undo=null;$('toast').hidden=true;draw()}
+function demo(){const X={},s=(l,v,g)=>l.forEach((n,i)=>X['m'+n]={id:'m'+n,st:v,...(g?{g:g[i],d:'2025-12-10'}:{d:'2025-11-28'})});
+  s([1,4,6,8,11],'apr',[7,9,8,8,9]);s([5,14,12],'pro',[8,9,10]);s([2,3,7,13,16],'reg');s([9,15,17],'cur');X.m3.tr=[{d:'2026-02-18',g:4}];
+  X.m9.sl=[{d:0,f:'18:30',t:'22:30',r:'Aula 312'}];X.m15.sl=[{d:2,f:'18:30',t:'22:30',r:'Lab. 2'}];X.m17.sl=[{d:4,f:'19:00',t:'22:00',r:'Aula 508'}];
+  const f=n=>{const d=new Date;d.setDate(d.getDate()+n);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+  X.x1={id:'x1',k:'x',m:'m2',t:'Final',d:f(12)};X.x2={id:'x2',k:'x',m:'m9',t:'Parcial',d:f(26)};return X}
+
+// ---- Piezas ----
+const item=(m,sub)=>{const v=vis(m);return`<button class="it" data-open="${esc(m.id)}"><span class="num ${v}">${m.k0||'ELEC'}</span><span>${esc(m.name)}<small>${sub??''}</small></span><span class="tag ${v}">${NAMES[v]}${done(m.id)&&S[m.id].g?' · '+esc(S[m.id].g):''}</span></button>`};
+const bbar=(b,x)=>`<div class="bar thin" role="img" aria-label="${b.name}: ${x.ok} de ${x.tot} aprobadas"><i style="width:${x.ok/x.tot*100}%;background:var(--b1)"></i><i style="width:${x.rg/x.tot*100}%;background:var(--b2)"></i></div>`;
+const names=l=>l.map(i=>esc(get(i)?.s)).join(', '),reqs=m=>miss(m).map(([i,w])=>w+' '+esc(get(i).s)).join(', ');
+const key=()=>`<div class="key">${['apr','pro','reg','cur','dis','blo'].map(k=>`<span><i class="${k}"></i>${NAMES[k]}</span>`).join('')}</div>`;
+const plu=(n,a,b)=>n+' '+(n===1?a:b);
+
+// ---- Vistas ----
+const V={
+inicio(){const s=stats(),ti=inter(),picks=opt().filter(m=>st(m.id)!=='pen'),c=cfg(),reg=all().filter(m=>st(m.id)==='reg'),av=avail(),pr=project(),y=new Date().getFullYear(),u=c.metric==='h'?'horas':'materias',ex=exams().filter(e=>e.d>=today()).slice(0,3);
+ return`<div class="band"><div class="in"><div class="hero"><div><div class="big">${s.pct}%</div><div class="bar" role="img" aria-label="${s.pct}% aprobado"><i style="width:${s.ok/s.tot*100}%;background:var(--b1)"></i><i style="width:${s.rg/s.tot*100}%;background:var(--b2)"></i></div><p>${s.ok} de ${s.tot} ${u} aprobadas${s.rg?`, y ${s.rg} con final pendiente`:''}</p><p class="ti"><b>Título intermedio</b><b>${ti.pct}%</b></p><div class="bar thin" role="img" aria-label="Título intermedio: ${ti.pct}% aprobado"><i style="width:${ti.ok/TIH*100}%;background:var(--b1)"></i><i style="width:${ti.rg/TIH*100}%;background:var(--b2)"></i></div><p>${ti.n} de 24 materias y ${ti.el} de ${TIE} h de electivas</p>${INS.map(b=>{const x=badge(b);return`<p class="ti"><b>${b.name}</b><b>${x.ok} de ${x.tot}</b></p>${bbar(b,x)}`}).join('')}</div>
+ <div class="tower">${[1,2,3,4,5].map(y=>`<div class="yr"><b>${y}.º año</b><div>${PLAN.filter(m=>m.y===y).map(m=>`<button class="tile ${vis(m)}" data-open="${m.id}" title="${m.name}: ${NAMES[vis(m)]}" aria-label="${m.name}: ${NAMES[vis(m)]}">${m.k0}</button>`).join('')}</div></div>`).join('')}<div class="yr"><b>Electivas</b><div>${picks.map(m=>`<button class="tile ${vis(m)}" data-open="${esc(m.id)}" title="${esc(m.name)}: ${NAMES[vis(m)]}" aria-label="${esc(m.name)}: ${NAMES[vis(m)]}">${m.k0||'ELEC'}</button>`).join('')}${'<button class="tile blo" data-go="electivas" aria-label="Elegir electiva">+</button>'.repeat(Math.max(0,NEL-picks.length))}</div></div>${key()}</div></div></div></div>
+ <section class="in">${mode==='real'&&ready&&!Object.keys(S).some(k=>k!=='cfg')?`<div class="note row"><p style="flex:1 1 260px">Todavía no cargaste materias. Tocá un bloque para marcar su estado, o cargá varias seguidas desde Plan.</p><button class="main" data-go="plan">Cargar mis materias</button><button data-mode="demo">Ver un ejemplo</button></div>`:''}
+ <div class="nums"><div><b>${s.avg}</b>Promedio sin aplazos</div><div><b>${s.avg2}</b>Promedio con aplazos</div><div><b>${reg.length}</b>Finales que debés</div><div><b>${av.length}</b>Podés cursar</div><div><b>${36-s.n}</b>Obligatorias restantes</div><div><b>${s.en} de ${NEL}</b>Electivas aprobadas</div></div>
+ <div class="cols"><div class="list"><h2>Las que más destraban</h2>${av.slice(0,4).map(m=>item(m,`Destraba ${plu(chain(m.id).size,'materia','materias')} más adelante`)).join('')||'<p class="soft">No hay materias nuevas disponibles por ahora.</p>'}</div>
+ <div class="list"><h2>Finales pendientes</h2>${reg.slice(0,4).map(m=>item(m,canFinal(m).length?before(m):'Ya podés rendirlo')).join('')||'<p class="soft">No debés ningún final.</p>'}${ex.length?`<h3 style="margin-top:12px">Próximas fechas</h3>${ex.map(exRow).join('')}`:''}</div></div>
+ <div class="list"><h2>${ti.ok>=TIH?'Completaste el título intermedio':'Lo que te falta para el título intermedio'}</h2><p class="soft">Analista Desarrollador/a Universitario/a de Sistemas de Información. El porcentaje va por horas, sobre ${TIH.toLocaleString('es-AR')}.</p><div class="row">${ti.left.map(m=>`<button class="tag ${vis(m)}" data-open="${m.id}" title="${m.name}: ${NAMES[vis(m)]}" aria-label="${m.name}: ${NAMES[vis(m)]}">${m.k0}</button>`).join('')}${ti.el<TIE?`<button class="tag blo" data-go="electivas">${TIE-ti.el} h de electivas</button>`:''}</div></div>
+ <div class="list"><h2>Insignias de software</h2><div class="cols">${INS.map(b=>{const x=badge(b);return`<div class="note list"><h3>${b.name}</h3><p>${x.ok===x.tot?'Tenés todas las materias que pide.':`${x.ok} de ${x.tot} aprobadas`}</p><div class="row">${x.ids.map(i=>get(i)).map(m=>`<button class="tag ${vis(m)}" data-open="${esc(m.id)}" title="${esc(m.name)}: ${NAMES[vis(m)]}" aria-label="${esc(m.name)}: ${NAMES[vis(m)]}">${m.k0||esc(m.name)}</button>`).join('')}${b.el&&!x.e?'<button data-do="ins">Elegir electiva</button>':''}</div>${b.el?`<p class="soft">La electiva tiene que ser de Desarrollo de Software, Computación y Comunicación de Datos o Sistemas Inteligentes.</p>`:''}</div>`}).join('')}</div></div>
+ <div><h2>${pr.length?`A este ritmo terminás en ${y+pr.length}`:'No te quedan materias por cursar'}</h2><p class="soft">Estimación con las obligatorias, sin electivas ni PPS: cuenta como aprobadas las que cursás o debés, y arranca el año que viene.</p></div>
+ <div class="row"><label for="pace" style="flex:1 1 240px">Materias por año: <b style="font-size:16px">${c.pace}</b><input id="pace" type="range" min="2" max="10" value="${c.pace}" style="padding:0"></label><button data-mode="sim">Simular qué pasa si apruebo…</button></div>
+ <div class="grid">${pr.map((t,i)=>`<div class="note"><h3>${y+i+1}</h3><p>${t.map(m=>m.s).join(', ')}</p></div>`).join('')}</div></section>`},
+plan(){const pick=m=>(filter==='todas'||(filter==='ins'?okArea(m):vis(m)===filter))&&(m.name+' '+(m.k0||'')+' '+(m.ar?AREAS[m.ar][0]:'')).toLowerCase().includes(q.toLowerCase()),L=PLAN.concat(SEM,PPS).filter(pick);
+ return`<section class="in"><div class="row"><h2 style="flex:1">Plan de estudios 2023</h2><button data-pv="lista" class="${planView==='lista'?'on':''}">Lista</button><button data-pv="mapa" class="${planView==='mapa'?'on':''}">Mapa</button></div>
+ <p class="soft">Según las <a href="https://www.frba.utn.edu.ar/wp-content/uploads/2023/11/Correlativas-plan-2023.pdf">correlativas de FRBA</a> y la <a href="https://www.frba.utn.edu.ar/wp-content/uploads/2023/09/1877.pdf">Ordenanza 1877</a>. Los años son los que publica <a href="https://frba.utn.edu.ar/sistemas/plan-de-estudios-2023/">Sistemas</a>.</p>
+ ${planView==='mapa'?map():`<div class="f"><label>Buscar materia<input id="q" type="search" value="${esc(q)}"></label><label>Mostrar<select id="filter">${['todas','dis','cur','reg','apr','pro','blo','ins'].map(k=>`<option value="${k}" ${k===filter?'selected':''}>${NAMES[k]||(k==='ins'?'Electivas para insignia':'Todas')}</option>`).join('')}</select></label></div>
+ ${[1,2,3,4,5].map(y=>{const l=L.filter(m=>m.y===y);return l.length?`<h3>${y}.º año · ${PLAN.filter(m=>m.y===y&&done(m.id)).length} de ${PLAN.filter(m=>m.y===y).length} aprobadas</h3><div class="grid">${l.map(m=>item(m,vis(m)==='blo'?'Falta '+reqs(m):hrs(m))).join('')}</div>`:''}).join('')||(filter==='ins'?'':'<p class="soft">Ninguna materia coincide.</p>')}
+ <h2 id="elec">Electivas · ${stats().en} de ${NEL} aprobadas</h2><p class="soft">Son 1 en 3.º, 2 en 4.º y 4 en 5.º. Todas son cuatrimestrales, de 72 h.</p>${groups(pick)}
+ <h3>¿Falta alguna?</h3><form id="ef" class="f"><label>Nombre de la electiva<input id="en" required maxlength="80"></label><label>Horas por semana<input id="eh" type="number" min="1" max="12" value="3" required></label><label>Área<select id="ea">${Object.entries(AREAS).map(([k,a])=>`<option value="${k}">${a[0]}</option>`).join('')}</select></label><button class="main">Agregar electiva</button></form>`}</section>`},
+cursar(){const a=avail(),c=all().filter(m=>st(m.id)==='cur'),b=PLAN.filter(m=>vis(m)==='blo').sort((x,y)=>miss(x).length-miss(y).length);
+ return`<section class="in"><div class="row"><h2 style="flex:1">Podés cursar ${plu(a.length,'materia','materias')}</h2><button data-mode="sim">Simular</button></div><p class="soft">Primero, las que destraban más materias.</p><div class="grid">${a.map(m=>item(m,`${m.y}.º año · ${CUAT.includes(m.n)?m.h*2+' h, cuatrimestral':m.h+' h, anual'} · destraba ${chain(m.id).size}`)).join('')}</div>
+ <h2>Electivas disponibles</h2>${ELECT.some(m=>vis(m)==='dis')?groups(m=>vis(m)==='dis'):`<p class="soft">Para las de 3.º y 4.º te falta ${reqs(ELECT[0])}.</p>`}
+ ${c.length?`<h2>Cursando ahora</h2><div class="grid">${c.map(m=>item(m,hrs(m))).join('')}</div>`:''}
+ <h2>Bloqueadas</h2><p class="soft">Primero, las que están más cerca.</p><div class="grid">${b.map(m=>item(m,'Falta '+reqs(m))).join('')||'<p class="soft">No queda ninguna bloqueada.</p>'}</div></section>`},
+finales(){const c=cfg(),r=all().filter(m=>st(m.id)==='reg'),ok=r.filter(m=>!canFinal(m).length),no=r.filter(m=>canFinal(m).length);
+ const sub=m=>{const R=S[m.id],o=[`${(R.tr||[]).length} de ${c.tries} intentos usados`];if(c.years&&R.d)o.push('vence '+fdate((+R.d.slice(0,4)+c.years)+R.d.slice(4)));return o.join(' · ')};
+ return`<section class="in"><h2>Ya podés rendir</h2><div class="grid">${ok.map(m=>item(m,sub(m))).join('')||'<p class="soft">Ningún final habilitado. Cuando regularices una materia, aparece acá.</p>'}</div>
+ ${no.length?`<h2>Todavía no</h2><div class="grid">${no.map(m=>item(m,before(m))).join('')}</div>`:''}<p class="soft">Tocá un final para anotar el resultado. Con ${c.pass} o más queda aprobado.</p></section>`},
+agenda(){const c=all().filter(m=>st(m.id)==='cur'),sl=[];c.forEach(m=>(S[m.id].sl||[]).forEach(s=>sl.push({...s,m})));
+ const hit=s=>sl.some(o=>o!==s&&o.d===s.d&&o.f<s.t&&s.f<o.t),E=exams(),up=E.filter(e=>e.d>=today()),old=E.filter(e=>e.d<today());
+ return`<section class="in"><h2>Semana de cursada</h2>${sl.length?`<div class="scroll" tabindex="0"><div class="week">${DAYS.map((d,i)=>`<div><b>${d}</b>${sl.filter(s=>s.d===i).sort((a,b)=>a.f<b.f?-1:1).map(s=>`<button class="cur" data-open="${esc(s.m.id)}"><b>${esc(s.m.s)}</b><br>${esc(s.f)} a ${esc(s.t)}<br>${esc(s.r)}${hit(s)?'<br><b>Se superpone</b>':''}</button>`).join('')||'<span class="soft">Libre</span>'}</div>`).join('')}</div></div>`:'<p class="soft">Marcá una materia como Cursando y agregale sus horarios desde el detalle.</p>'}
+ <h2>Exámenes y entregas</h2><form id="xf" class="f"><label>Materia<select id="xm">${all().filter(m=>/cur|reg/.test(st(m.id))).map(m=>`<option value="${esc(m.id)}">${esc(m.name)}</option>`).join('')||'<option value="">Primero marcá una como cursando o regular</option>'}</select></label><label>Tipo<select id="xt"><option>Parcial<option>Recuperatorio<option>Final<option>Entrega</select></label><label>Fecha<input id="xd" type="date" required></label><button class="main">Agregar fecha</button></form>
+ <div class="list">${up.map(exRow).join('')||'<p class="soft">No hay fechas próximas.</p>'}</div>${old.length?`<details><summary>Fechas pasadas (${old.length})</summary><div class="list">${old.map(exRow).join('')}</div></details>`:''}</section>`},
+ajustes(){const c=cfg(),n=(k,l,a,b)=>`<label>${l}<input id="c-${k}" data-cfg="${k}" type="number" min="${a}" max="${b}" value="${c[k]}"></label>`;
+ return`<section class="in"><h2>Ajustes</h2><div class="f"><label>Calcular el avance por<select id="c-metric" data-cfg="metric"><option value="n">Materias: 36 obligatorias y 7 electivas</option><option value="h" ${c.metric==='h'?'selected':''}>Horas, con electivas y PPS</option></select></label><label>Para rendir un final<select id="c-strict" data-cfg="strict"><option value="0">Lo mismo que para cursar</option><option value="1" ${c.strict?'selected':''}>Todas las correlativas aprobadas</option></select></label>${n('pass','Nota mínima para aprobar',1,10)}${n('tries','Intentos por final',1,20)}${n('years','Años de regularidad (0: no vence)',0,15)}</div>
+ <h2>Copia de seguridad</h2><p class="soft">Descargá tus datos en un archivo, o recuperalos desde uno. Importar reemplaza lo cargado.</p><div class="row"><button data-do="export">Descargar copia</button><label class="row">Importar copia<input id="imp" type="file" accept=".json"></label></div>
+ <h2>Cuenta</h2><p class="soft">Tus datos solo los ves vos, con tu cuenta de Google.</p><div><button data-signout>Cerrar sesión</button></div>
+ <h2>Ejemplo</h2><p class="soft">Mirá la app con datos inventados, sin tocar los tuyos.</p><div><button data-mode="demo">Ver un ejemplo</button></div></section>`}};
+const fold={};
+function groups(ok){return[['a','Para 3.º y 4.º año',ELECT.filter(m=>m.lv===34)],['b','Para 5.º año',ELECT.filter(m=>m.lv===5)],['c','Agregadas por vos',elecs()]].map(([k,t,l])=>{const f=l.filter(ok);return f.length?`<details data-fold="${k}" ${(view==='plan'&&(q||filter!=='todas')||fold[k])?'open':''}><summary>${t} · ${plu(f.length,'electiva','electivas')}</summary><div class="grid">${f.map(m=>item(m,vis(m)==='blo'?'Falta '+reqs(m):hrs(m))).join('')}</div></details>`:''}).join('')||'<p class="soft">Ninguna electiva coincide.</p>'}
+const exams=()=>Object.values(S).filter(e=>e.k==='x'&&get(e.m)).sort((a,b)=>a.d<b.d?-1:1);
+function exRow(e){const n=Math.round((new Date(e.d+'T12:00')-new Date(today()+'T12:00'))/864e5);return`<div class="it note"><span class="tag reg">${esc(e.t)}</span><span>${esc(get(e.m).name)}<small>${fdate(esc(e.d))}${n>=0?' · '+(n===0?'hoy':n===1?'mañana':'en '+n+' días'):''}</small></span><button data-delx="${esc(e.id)}" aria-label="Borrar fecha de ${esc(get(e.m).name)}">Borrar</button></div>`}
+function map(){const P={},W=214;PLAN.forEach(m=>{const i=PLAN.filter(o=>o.y===m.y).indexOf(m);P[m.id]=[(m.y-1)*W+4,34+i*62]});
+ const f=focus,rel=f?new Set([f,...chain(f),...back(f)]):null,dim=i=>rel&&!rel.has(i);
+ const col={apr:['var(--apr)','#04122b'],pro:['var(--pro)','#fff'],reg:['var(--reg)','#1f1600'],cur:['var(--cur)','#04122b'],dis:['var(--card)','var(--ink)'],blo:['var(--mist)','var(--soft)']};
+ let e='';PLAN.forEach(m=>[...m.c.map(i=>[i,0]),...m.a.map(i=>[i,1])].forEach(([i,a])=>{const[x,y]=P[i],[X,Y]=P[m.id],on=rel&&rel.has(i)&&rel.has(m.id);if(rel&&!on)return;e+=`<path d="${x===X?`M${x+150} ${y+22}C${x+186} ${y+22} ${x+186} ${Y+22} ${x+150} ${Y+22}`:`M${x+150} ${y+22}C${x+182} ${y+22} ${X-32} ${Y+22} ${X} ${Y+22}`}" fill="none" stroke="${on?'var(--ink)':'var(--line)'}" stroke-width="${on?2:1.5}" ${a?'':'stroke-dasharray="5 4"'}/>`}));
+ return`<p class="soft">Tocá una materia para ver su cadena completa. Línea punteada: la necesitás regular. Línea llena: aprobada. Las electivas están en la lista.</p>${f?`<div class="row"><b>${get(f).name}</b><button class="main" data-open="${f}">Abrir</button><button data-node="">Ver todo</button></div>`:''}${key()}<div class="scroll" id="ms" tabindex="0"><svg width="${W*5-50}" height="540" role="group" aria-label="Mapa de correlativas">${[1,2,3,4,5].map(y=>`<text x="${(y-1)*W+4}" y="18" fill="var(--ink)">${y}.º año</text>`).join('')}${e}${PLAN.map(m=>{const[x,y]=P[m.id],v=vis(m);return`<g data-node="${m.id}" tabindex="0" role="button" aria-label="${m.name}: ${NAMES[v]}" opacity="${dim(m.id)?.25:1}"><rect x="${x}" y="${y}" width="150" height="44" rx="9" fill="${col[v][0]}" stroke="${v==='dis'||f===m.id?'var(--ink)':'var(--line)'}" stroke-width="${f===m.id?3:v==='dis'?2:1}"/><text x="${x+11}" y="${y+27}" fill="${col[v][1]}"><tspan font-weight="600">${m.k0}</tspan> ${m.s}</text></g>`}).join('')}</svg></div>`}
+
+// ---- Detalle ----
+function detail(){const m=get(sel),r=S[sel]||{},s=st(sel),ms=miss(m),chip=i=>`<button data-open="${i}" class="tag ${vis(get(i))}">${get(i).s}</button>`,op=opens(sel),oe=ELECT.filter(o=>o.c.includes(sel)||o.a.includes(sel)).length;
+ $('det').innerHTML=`<div class="row"><h2 style="flex:1;margin:0">${esc(m.name)}</h2><button data-do="close">Cerrar</button></div><p class="soft">${m.k0?m.k0+' · ':''}${m.y?m.y+'.º año':m.lv===34?'Electiva de 3.º o 4.º':m.lv?'Electiva de 5.º':'Electiva'} · ${hrs(m)}${s==='pen'?' · '+(ms.length?'te falta '+reqs(m):'ya la podés cursar'):''}</p>
+ <div class="st" role="group" aria-label="Estado">${['pen','cur','reg','apr','pro'].map(k=>`<button class="${k==='pen'?'':k}" data-st="${k}" aria-pressed="${s===k}">${NAMES[k]}</button>`).join('')}</div>
+ ${s!=='pen'&&ms.length?`<p class="note">Según las correlativas te faltaría ${reqs(m)}.</p>`:''}
+ ${/apr|pro/.test(s)?`<div class="f"><label>Nota<input id="d-g" data-f="g" type="number" min="1" max="10" value="${esc(r.g)}"></label><label>Fecha<input id="d-d" data-f="d" type="date" value="${esc(r.d)}"></label></div>`:''}
+ ${s==='reg'?`<div class="f"><label>Regularizada el<input id="d-d" data-f="d" type="date" value="${esc(r.d)}"></label></div><h3>Rendir el final</h3>${sel==='m36'?'<p class="soft">Para rendir Proyecto Final necesitás aprobadas todas las asignaturas previas del plan, también las electivas.</p>':sel==='sem'?'<p class="soft">Para rendir Seminario Integrador necesitás aprobado todo el resto del título intermedio, también las 96 h de electivas.</p>':''}${canFinal(m).length?`<p class="note">${before(m)}.</p>`:''}<form id="tf" class="f"><label>Nota<input id="t-g" type="number" min="1" max="10" required></label><label>Fecha<input id="t-d" type="date" value="${today()}" required></label><button class="main">Anotar final</button></form>`:''}
+ ${(r.tr||[]).length?`<div><b>Finales desaprobados</b>${r.tr.map((t,i)=>`<div class="row">${fdate(esc(t.d))}, nota ${esc(t.g)} <button data-deltr="${i}">Borrar</button></div>`).join('')}</div>`:''}
+ ${s==='cur'?`<h3>Horarios</h3>${(r.sl||[]).map((x,i)=>`<div class="row">${DAYS[x.d]} ${esc(x.f)} a ${esc(x.t)} ${esc(x.r)} <button data-delsl="${i}">Borrar</button></div>`).join('')}<form id="sf" class="f"><label>Día<select id="s-d">${DAYS.map((d,i)=>`<option value="${i}">${d}</option>`).join('')}</select></label><label>Desde<input id="s-f" type="time" value="18:30" required></label><label>Hasta<input id="s-t" type="time" value="22:30" required></label><label>Aula<input id="s-r" maxlength="30"></label><button class="main">Agregar horario</button></form>`:''}
+ ${m.c.length?`<div><b>Para cursarla, regulares</b><div class="row">${m.c.map(chip).join('')}</div></div>`:''}${m.a.length?`<div><b>Para cursarla, aprobadas</b><div class="row">${m.a.map(chip).join('')}</div></div>`:''}
+ ${INS.some(b=>b.l.includes(sel)||b.el&&okArea(m))?`<p class="soft">Sirve para: ${INS.filter(b=>b.l.includes(sel)||b.el&&okArea(m)).map(b=>b.name).join(' y ')}.</p>`:''}${op.length||oe?`<div><b>Destraba</b><div class="row">${op.map(o=>chip(o.id)).join('')}${oe?`<span class="soft">${op.length?'y ':''}${oe} electivas</span>`:''}</div></div>`:''}${m.k==='e'?'<button data-do="dele">Eliminar electiva</button>':''}`}
+function openD(id){sel=id;detail();if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
+function closeD(){if($('dlg').open)$('dlg').close();sel=null}
+function draw(){const x=$('ms')?.scrollLeft;let b='';
+ if(mode==='demo')b='<p>Estás viendo un ejemplo con datos inventados. Nada se guarda.</p>';
+ if(mode==='sim'){const a=stats(real),z=stats(),o=new Set(avail(real).map(m=>m.id)),nu=avail().filter(m=>!o.has(m.id));b=`<p><b>Simulación:</b> ${a.pct}% → ${z.pct}%. ${nu.length?'Se destraban '+nu.map(m=>m.s).join(', ')+'.':'Cambiá el estado de una materia y mirá qué se destraba.'} Título intermedio: ${inter(real).pct}% → ${inter().pct}%.${INS.filter(b=>{const A=badge(b,real),Z=badge(b);return A.ok<A.tot&&Z.ok===Z.tot}).map(b=>' Completás '+b.name+'.').join('')} Nada se guarda.</p>`}
+ $('mode').innerHTML=b?`<div class="mode"><div class="in">${b}<button data-mode="real">Volver a mis datos</button></div></div>`:'';
+ $('nav').innerHTML=TABS.map(([k,l])=>`<button data-go="${k}" ${k===view?'aria-current="page"':''}>${l}</button>`).join('');
+ $('app').innerHTML=V[view]();if(x&&$('ms'))$('ms').scrollLeft=x}
+function route(){const h=location.hash.slice(1),el=h==='electivas';if(el){planView='lista';fold.a=true}view=el?'plan':V[h]?h:'inicio';draw();el?$('elec').scrollIntoView():scrollTo(0,0)}
+document.addEventListener('toggle',e=>{const k=e.target.dataset?.fold;if(k&&!q&&filter==='todas')fold[k]=e.target.open},true);
+function setSt(k){const r=S[sel]||{},p={...r,id:sel,st:k};if(k==='pen')delete p.st;if(!/apr|pro/.test(k))delete p.g;if(k==='pen'||k==='cur')delete p.d;else p.d=r.d||today();
+ if(put(sel,p,get(sel).s+': '+NAMES[k].toLowerCase())){draw();detail()}}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-open],[data-go],[data-mode],[data-st],[data-do],[data-pv],[data-node],[data-delx],[data-deltr],[data-delsl]');if(e.target===$('dlg'))return closeD();if(!b)return;const d=b.dataset;
+ if(d.open)openD(d.open);else if(d.go){if(location.hash.slice(1)===d.go)route();else location.hash=d.go}else if(d.mode)setMode(d.mode);else if(d.st)setSt(d.st);
+ else if(d.pv){planView=d.pv;draw()}else if('node'in d){focus=d.node||null;draw()}else if(d.delx){put(d.delx,null,'Fecha borrada');draw()}
+ else if(d.deltr){upd(sel,{tr:S[sel].tr.filter((_,i)=>i!=d.deltr)},'Final borrado');draw();detail()}else if(d.delsl){upd(sel,{sl:S[sel].sl.filter((_,i)=>i!=d.delsl)},'Horario borrado');draw();detail()}
+ else if(d.do==='close')closeD();else if(d.do==='ins'){filter='ins';q='';location.hash='electivas'}else if(d.do==='undo'){$('toast').hidden=true;undo?.()}else if(d.do==='dele'){const i=sel;closeD();put(i,null,'Electiva eliminada');draw()}
+ else if(d.do==='export'){const w=await window.claude?.use('downloads');if(!w)return toast('Las descargas no están disponibles acá.');try{await w.save({filename:'mi-carrera.json',data:JSON.stringify(S,null,1)})}catch{toast('No se descargó la copia.')}}});
+document.addEventListener('keydown',e=>{const g=e.target.closest?.('g[data-node]');if(g&&/^(Enter| )$/.test(e.key)){e.preventDefault();focus=g.dataset.node;draw()}});
+document.addEventListener('submit',e=>{e.preventDefault();const id=e.target.id,v=i=>$(i).value;
+ if(id==='ef'){const k='e'+Date.now();if(put(k,{id:k,k:'e',name:v('en').trim(),h:+v('eh'),ar:v('ea')},'Electiva agregada'))draw()}
+ if(id==='xf'){if(!v('xm'))return;const k='x'+Date.now();if(put(k,{id:k,k:'x',m:v('xm'),t:v('xt'),d:v('xd')},'Fecha agregada'))draw()}
+ if(id==='tf'){const g=+v('t-g'),d=v('t-d'),ok=g>=cfg().pass,r=S[sel];if(upd(sel,ok?{st:'apr',g,d}:{tr:[...(r.tr||[]),{g,d}]},ok?'Final aprobado':'Intento anotado')){draw();detail()}}
+ if(id==='sf'){if(v('s-t')<=v('s-f'))return toast('La hora de fin tiene que ser posterior al inicio.');if(upd(sel,{sl:[...(S[sel].sl||[]),{d:+v('s-d'),f:v('s-f'),t:v('s-t'),r:v('s-r')}]},'Horario agregado')){draw();detail()}}});
+document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;const p=e.target.selectionStart;draw();$('q').focus();try{$('q').setSelectionRange(p,p)}catch{}}});
+document.addEventListener('change',async e=>{const t=e.target;
+ if(t.id==='filter'){filter=t.value;draw()}
+ if(t.id==='pace'){if(upd('cfg',{pace:+t.value}))draw()}
+ if(t.dataset.cfg){if(!t.checkValidity()||t.value==='')return toast('Ese valor no es válido.');if(upd('cfg',{[t.dataset.cfg]:t.dataset.cfg==='metric'?t.value:+t.value}))toast('Ajuste guardado')}
+ if(t.dataset.f){if(!t.checkValidity())return toast('La nota va de 1 a 10.');if(upd(sel,{[t.dataset.f]:t.type==='number'?+t.value||null:t.value}))draw()}
+ if(t.id==='imp'&&t.files[0]){try{const o=JSON.parse(await t.files[0].text()),ok=Object.entries(o).filter(([k,v])=>/^(m\d+|e\d+|x\d+|o\d+|cfg|pps|sem)$/.test(k)&&v&&typeof v==='object');if(!ok.length)throw 0;for(const k of Object.keys(S))if(!(k in o))put(k,null);ok.forEach(([k,v])=>put(k,{...v,id:k}));draw();toast('Copia importada')}catch{toast('Ese archivo no es una copia válida.')}t.value=''}});
+$('cfg').onclick=()=>location.hash='ajustes';$('dlg').addEventListener('close',()=>{sel=null;document.body.append($('toast'))});addEventListener('hashchange',route);
+
+async function connect(){const slow=setTimeout(()=>{if(!ready)$('sync').textContent='Sin conexión a la nube'},10000);
+ try{const[db,user]=await Promise.all([window.claude?.use('db'),window.claude?.use('user')]);const id=user&&await user.id();if(!db||!id)throw 0;
+  col=db.collection('data/users/'+id);
+  col.onSnapshot(s=>{if(!s.docs.length&&s.metadata?.fromCache)return;clearTimeout(slow);const seen=new Set;s.docs.forEach(d=>{seen.add(d.id);if(!busy[d.id])real[d.id]=plain(d.data())});Object.keys(real).forEach(k=>{if(!seen.has(k)&&!busy[k])delete real[k]});
+   const first=!ready;ready=true;if(first)$('sync').textContent='Guardado en la nube';const a=document.activeElement;if(mode==='real'&&(first||!/INPUT|SELECT/.test(a?.tagName)))draw()},()=>{$('sync').textContent='Sin conexión a la nube'})}
+ catch{clearTimeout(slow);$('sync').textContent='Sin conexión a la nube'}}
+const hot=window.claude?.hot,start=d=>{if(d?.pv){planView=d.pv;filter=d.filter;q=d.q}route();if(d?.mode&&d.mode!=='real'){mode=d.mode;S=d.S;draw()}connect()};
+hot?.snapshot?.(()=>({pv:planView,filter,q,mode,S:mode==='real'?null:S}));hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>
