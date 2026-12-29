@@ -6,6 +6,34 @@ import {initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
 const $ = i => document.getElementById(i);
 const say = t => { $('login-msg').textContent = t; };
 let auth, db, uid = null, enter;
+
+// En el celular se va a Google y se vuelve en la misma página: la ventana de Firebase pasa por
+// otro dominio y los navegadores móviles (y la app instalada) le bloquean el almacenamiento.
+const KEY = 'google-login';
+const mobile = matchMedia('(pointer: coarse)').matches || matchMedia('(display-mode: standalone)').matches || !!navigator.standalone;
+const rand = () => [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
+function goGoogle() {
+  const state = rand(), nonce = rand();
+  localStorage.setItem(KEY, JSON.stringify({state, nonce}));
+  location.assign('https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({
+    client_id: window.GOOGLE_CLIENT_ID, redirect_uri: location.origin + location.pathname.replace(/index\.html$/, ''),
+    response_type: 'id_token', scope: 'openid email profile', state, nonce, prompt: 'select_account'}));
+}
+// Lee la respuesta de Google y la saca de la dirección antes de que arranque la app
+function readReturn() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (!h.has('state') || !(h.has('id_token') || h.has('error'))) return null;
+  history.replaceState(null, '', location.pathname);
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(KEY)); localStorage.removeItem(KEY); } catch {}
+  if (h.has('error')) return {error: h.get('error') === 'access_denied' ? 'Cancelaste el ingreso.' : 'Google no pudo completar el ingreso.'};
+  try {
+    const t = h.get('id_token'), claims = JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+    if (saved && saved.state === h.get('state') && saved.nonce === claims.nonce) return {token: t};
+  } catch {}
+  return {error: 'El ingreso venció o se abrió en otro navegador. Probá de nuevo.'};
+}
+const back = readReturn();
 const signedIn = new Promise(r => { enter = r; });
 
 const col = () => {
@@ -54,13 +82,18 @@ document.addEventListener('DOMContentLoaded', () => {
     connectFirestoreEmulator(db, '127.0.0.1', 8085);
     window.testLogin = sub => signInWithCredential(auth, GoogleAuthProvider.credential(JSON.stringify({sub, email: sub + '@example.com', email_verified: true})));
   }
+  let entering = !!back?.token;
+  if (entering) signInWithCredential(auth, GoogleAuthProvider.credential(back.token)).catch(() => {
+    entering = false; $('login-go').hidden = false; say('No se pudo ingresar. Probá de nuevo.');
+  });
   onAuthStateChanged(auth, u => {
     if (uid && u?.uid !== uid) return location.reload();
-    if (!u) { $('login-go').hidden = false; say(''); return; }
+    if (!u) { if (entering) return; $('login-go').hidden = false; say(back?.error || ''); return; }
     uid = u.uid; $('login').hidden = true; enter();
   });
   $('login-go').onclick = async () => {
     say('');
+    if (mobile) return goGoogle();
     try { await signInWithPopup(auth, new GoogleAuthProvider()); }
     catch (e) { if (!/cancelled-popup|popup-closed/.test(e.code)) say(MSG[e.code] || 'No se pudo ingresar. Probá de nuevo.'); }
   };

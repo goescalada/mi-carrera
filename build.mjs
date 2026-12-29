@@ -16,5 +16,5 @@ r('<h2>Ejemplo</h2>', '<h2>Cuenta</h2><p class="soft">Tus datos solo los ves vos
 fs.writeFileSync(out + '/index.html', s);
 for (const f of ['config.js', 'sw.js', 'manifest.webmanifest']) fs.copyFileSync('web/' + f, out + '/' + f);
 for (const n of [192, 512]) if (fs.existsSync(`web/icon-${n}.png`)) fs.copyFileSync(`web/icon-${n}.png`, `${out}/icon-${n}.png`);
-if (emu) fs.writeFileSync(out + '/config.js', "window.FIREBASE_CONFIG={apiKey:'demo',projectId:'demo-carrera',authDomain:'localhost'};");
+if (emu) fs.writeFileSync(out + '/config.js', "window.FIREBASE_CONFIG={apiKey:'demo',projectId:'demo-carrera',authDomain:'localhost'};window.GOOGLE_CLIENT_ID='demo';");
 else fs.writeFileSync(out + '/.nojekyll', '');
