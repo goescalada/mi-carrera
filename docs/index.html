@@ -180,8 +180,8 @@ function project(){const X={};PLAN.forEach(m=>{X[m.id]={st:/cur|reg/.test(st(m.i
 
 // ---- Guardado ----
 const plain=o=>JSON.parse(JSON.stringify(o));
-async function push(id){if(busy[id]){again[id]=1;return}busy[id]=1;$('sync').textContent='Guardando…';
-  try{do{again[id]=0;const d=col.doc(id);real[id]?await d.set(plain(real[id])):await d.delete()}while(again[id]);busy[id]=0;if(!Object.values(busy).some(Boolean))$('sync').textContent='Guardado en la nube'}
+async function push(id){if(busy[id]){again[id]=1;return}busy[id]=1;status();
+  try{do{again[id]=0;const d=col.doc(id);real[id]?await d.set(plain(real[id])):await d.delete()}while(again[id]);busy[id]=0;status()}
   catch(e){busy[id]=0;$('sync').textContent='No se guardó';toast('No se pudo guardar el último cambio. Revisá la conexión y volvé a intentarlo.')}}
 function put(id,val,msg){if(mode==='real'&&!ready){toast('Todavía no se conectó con tus datos. Probá en unos segundos.');return false}
   const old=S[id];if(val)S[id]=val;else delete S[id];if(mode==='real')push(id);
@@ -240,7 +240,7 @@ agenda(){const c=all().filter(m=>st(m.id)==='cur'),sl=[];c.forEach(m=>(S[m.id].s
 ajustes(){const c=cfg(),n=(k,l,a,b)=>`<label>${l}<input id="c-${k}" data-cfg="${k}" type="number" min="${a}" max="${b}" value="${c[k]}"></label>`;
  return`<section class="in"><h2>Ajustes</h2><div class="f"><label>Calcular el avance por<select id="c-metric" data-cfg="metric"><option value="n">Materias: 36 obligatorias y 7 electivas</option><option value="h" ${c.metric==='h'?'selected':''}>Horas, con electivas y PPS</option></select></label><label>Para rendir un final<select id="c-strict" data-cfg="strict"><option value="0">Lo mismo que para cursar</option><option value="1" ${c.strict?'selected':''}>Todas las correlativas aprobadas</option></select></label>${n('pass','Nota mínima para aprobar',1,10)}${n('tries','Intentos por final',1,20)}${n('years','Años de regularidad (0: no vence)',0,15)}</div>
  <h2>Copia de seguridad</h2><p class="soft">Descargá tus datos en un archivo, o recuperalos desde uno. Importar reemplaza lo cargado.</p><div class="row"><button data-do="export">Descargar copia</button><label class="row">Importar copia<input id="imp" type="file" accept=".json"></label></div>
- <h2>Cuenta</h2><p class="soft">Tus datos solo los ves vos, con tu cuenta de Google.</p><div><button data-signout>Cerrar sesión</button></div>
+ <h2>Cuenta</h2><p class="soft">Tus datos solo los ves vos, con tu cuenta de Google. En todos tus dispositivos tiene que ser la misma: <b id="who"></b></p><div><button data-signout>Cerrar sesión</button></div>
  <h2>Ejemplo</h2><p class="soft">Mirá la app con datos inventados, sin tocar los tuyos.</p><div><button data-mode="demo">Ver un ejemplo</button></div></section>`}};
 const fold={};
 function groups(ok){return[['a','Para 3.º y 4.º año',ELECT.filter(m=>m.lv===34)],['b','Para 5.º año',ELECT.filter(m=>m.lv===5)],['c','Agregadas por vos',elecs()]].map(([k,t,l])=>{const f=l.filter(ok);return f.length?`<details data-fold="${k}" ${(view==='plan'&&(q||filter!=='todas')||fold[k])?'open':''}><summary>${t} · ${plu(f.length,'electiva','electivas')}</summary><div class="grid">${f.map(m=>item(m,vis(m)==='blo'?'Falta '+reqs(m):hrs(m))).join('')}</div></details>`:''}).join('')||'<p class="soft">Ninguna electiva coincide.</p>'}
@@ -296,11 +296,19 @@ document.addEventListener('change',async e=>{const t=e.target;
  if(t.id==='imp'&&t.files[0]){try{const o=JSON.parse(await t.files[0].text()),ok=Object.entries(o).filter(([k,v])=>/^(m\d+|e\d+|x\d+|o\d+|cfg|pps|sem)$/.test(k)&&v&&typeof v==='object');if(!ok.length)throw 0;for(const k of Object.keys(S))if(!(k in o))put(k,null);ok.forEach(([k,v])=>put(k,{...v,id:k}));draw();toast('Copia importada')}catch{toast('Ese archivo no es una copia válida.')}t.value=''}});
 $('cfg').onclick=()=>location.hash='ajustes';$('dlg').addEventListener('close',()=>{sel=null;document.body.append($('toast'))});addEventListener('hashchange',route);
 
+let offline=false;
+function status(){$('sync').textContent=Object.values(busy).some(Boolean)?(offline?'Sin conexión, se guarda al volver':'Guardando…'):offline?'Sin conexión, datos de la última vez':'Guardado en la nube'}
+// Redibuja cuando llega un cambio de otro dispositivo, sin perder lo que se está escribiendo
+function refresh(){const a=document.activeElement,id=a?.id,at=a?.selectionStart,keep=[...document.querySelectorAll('#app form [id],#det form [id]')].filter(e=>'value'in e).map(e=>[e.id,e.value]);if(id&&a.closest('#det')&&'value'in a)keep.push([id,a.value]);
+ draw();if(sel){if(get(sel))detail();else closeD()}
+ keep.forEach(([i,v])=>{const e=$(i);if(e&&e.value!==v)e.value=v});if(id&&$(id)&&document.activeElement!==$(id)){$(id).focus({preventScroll:true});try{$(id).setSelectionRange(at,at)}catch{}}}
 async function connect(){const slow=setTimeout(()=>{if(!ready)$('sync').textContent='Sin conexión a la nube'},10000);
  try{const[db,user]=await Promise.all([window.claude?.use('db'),window.claude?.use('user')]);const id=user&&await user.id();if(!db||!id)throw 0;
   col=db.collection('data/users/'+id);
-  col.onSnapshot(s=>{if(!s.docs.length&&s.metadata?.fromCache)return;clearTimeout(slow);const seen=new Set;s.docs.forEach(d=>{seen.add(d.id);if(!busy[d.id])real[d.id]=plain(d.data())});Object.keys(real).forEach(k=>{if(!seen.has(k)&&!busy[k])delete real[k]});
-   const first=!ready;ready=true;if(first)$('sync').textContent='Guardado en la nube';const a=document.activeElement;if(mode==='real'&&(first||!/INPUT|SELECT/.test(a?.tagName)))draw()},()=>{$('sync').textContent='Sin conexión a la nube'})}
+  col.onSnapshot(s=>{offline=!!s.metadata?.fromCache;if(!s.docs.length&&offline&&!ready)return;clearTimeout(slow);const old=JSON.stringify(real),seen=new Set;
+   s.docs.forEach(d=>{seen.add(d.id);if(!busy[d.id])real[d.id]=plain(d.data())});Object.keys(real).forEach(k=>{if(!seen.has(k)&&!busy[k])delete real[k]});
+   const first=!ready;ready=true;status();if(mode==='real'&&(first||old!==JSON.stringify(real)))refresh()},
+   e=>{$('sync').textContent=e?.code==='permission-denied'?'Sin permiso para leer tus datos':'Sin conexión a la nube'})}
  catch{clearTimeout(slow);$('sync').textContent='Sin conexión a la nube'}}
 const hot=window.claude?.hot,start=d=>{if(d?.pv){planView=d.pv;filter=d.filter;q=d.q}route();if(d?.mode&&d.mode!=='real'){mode=d.mode;S=d.S;draw()}connect()};
 hot?.snapshot?.(()=>({pv:planView,filter,q,mode,S:mode==='real'?null:S}));hot?.ready?hot.ready(start):start(hot?.data);

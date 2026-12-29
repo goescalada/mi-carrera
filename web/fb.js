@@ -1,7 +1,7 @@
 // Adaptador: le da a la app (index.html) usuario, base de datos y descargas usando Firebase.
 import {initializeApp} from 'firebase/app';
 import {getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, connectAuthEmulator, signInWithCredential} from 'firebase/auth';
-import {initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, setDoc, deleteDoc, onSnapshot, connectFirestoreEmulator} from 'firebase/firestore';
+import {initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, setDoc, deleteDoc, onSnapshot, connectFirestoreEmulator, enableNetwork, disableNetwork} from 'firebase/firestore';
 
 const $ = i => document.getElementById(i);
 const say = t => { $('login-msg').textContent = t; };
@@ -11,7 +11,11 @@ const signedIn = new Promise(r => { enter = r; });
 const col = () => {
   const c = collection(db, 'users', uid, 'items');
   return {
-    onSnapshot: (ok, bad) => onSnapshot(c, ok, bad),
+    // Avisa también cuando se pierde o vuelve la conexión, y reintenta si la escucha se corta
+    onSnapshot: (ok, bad) => {
+      const listen = () => onSnapshot(c, {includeMetadataChanges: true}, ok, e => { bad(e); setTimeout(listen, 5000); });
+      listen();
+    },
     doc: id => ({set: v => setDoc(doc(c, id), v), delete: () => deleteDoc(doc(c, id))}),
   };
 };
@@ -26,6 +30,16 @@ window.claude = {use: async n => {
   await signedIn;
   return n === 'user' ? {id: async () => uid} : n === 'db' ? {collection: col} : null;
 }};
+
+// Al volver a la app (el celular la congela en segundo plano) rehace la conexión para traer lo nuevo enseguida
+let hiddenAt = 0;
+document.addEventListener('visibilitychange', async () => {
+  if (document.hidden) { hiddenAt = Date.now(); return; }
+  if (!uid || !hiddenAt || Date.now() - hiddenAt < 5000) return;
+  hiddenAt = 0;
+  try { await disableNetwork(db); } finally { await enableNetwork(db); }
+});
+new MutationObserver(() => { const w = $('who'); if (w && !w.textContent && auth?.currentUser) w.textContent = auth.currentUser.email; }).observe(document.documentElement, {childList: true, subtree: true});
 
 const MSG = {'auth/popup-blocked': 'El navegador bloqueó la ventana de Google. Permitila y probá de nuevo.', 'auth/network-request-failed': 'No hay conexión. Probá de nuevo cuando vuelva.', 'auth/unauthorized-domain': 'Falta autorizar esta dirección en Firebase (Authentication, Configuración, Dominios autorizados).'};
 document.addEventListener('DOMContentLoaded', () => {
